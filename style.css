@@ -1,0 +1,505 @@
+/* Reset & base */
+
+@font-face {
+    font-family:aboot;
+    src: url(./Ranade-Italic.otf);
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #0f3d3e;
+  --accent: #2fa4a9;
+  --muted: #65737e;
+}
+
+body {
+  font-family: 'Poppins', Arial, sans-serif;
+  color: #222;
+  line-height: 1.5;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.95)), url('lighting.jfif') center/cover no-repeat fixed;
+  scroll-behavior: smooth;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Header */
+header {
+  background: rgba(255, 255, 255, 0.06);
+  color: #35b6dd;
+  backdrop-filter: blur(6px);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  box-shadow: 0 6px 20px rgba(10, 10, 10, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 0;
+  min-height: 88px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: inherit
+}
+
+.logo-icon {
+  width: 48px;
+  height: 48px;
+  margin-right: 14px
+}
+
+.brand-text h2 {
+  font-size: 20px;
+  margin: 0
+}
+
+.brand-text .tag {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 3px 0 0
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px
+}
+
+.main-nav a {
+  color: #080808;
+  text-decoration: none;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-weight: 600;
+  background: transparent;
+  transition: all .18s ease
+}
+
+.main-nav a:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(10, 10, 10, 0.08);
+  background: rgba(255, 255, 255, 0.08)
+}
+
+/* CTA in nav */
+.cta-nav {
+  background: var(--accent);
+  color: #063233;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-weight: 700
+}
+
+.cta-nav:hover {
+  filter: brightness(.98);
+  transform: translateY(-2px)
+}
+
+/* Mobile nav toggle */
+.nav-toggle {
+  display: none;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 6px
+}
+
+.nav-toggle .hamburger {
+  display: block;
+  width: 26px;
+  height: 2px;
+  background: #fff;
+  position: relative
+}
+
+.nav-toggle .hamburger::before,
+.nav-toggle .hamburger::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 26px;
+  height: 2px;
+  background: #fff
+}
+
+.nav-toggle .hamburger::before {
+  top: -8px
+}
+
+.nav-toggle .hamburger::after {
+  top: 8px
+}
+
+/* Announcement bar */
+.announcement {
+  background: linear-gradient(90deg, var(--accent), #1ba9ad);
+  color: #fff;
+  padding: 10px 0;
+  font-weight: 600
+}
+
+/* Hero */
+.hero {
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+  color: #fff;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.35)), url('picture/2.jpg') center/cover no-repeat;
+}
+
+.hero-inner {
+  padding: 60px 0;
+  text-align: center
+}
+
+.hero h1 {
+  font-size: 44px;
+  margin-bottom: 12px;
+  letter-spacing: 0.2px
+}
+
+.lead {
+  font-size: 18px;
+  opacity: 0.95;
+  margin-bottom: 18px
+}
+
+.hero-cta {
+  display: flex;
+  gap: 12px;
+  justify-content: center
+}
+
+.btn {
+  background: var(--primary);
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600
+}
+
+.btn.outline {
+  background: transparent;
+  border: 2px solid #fff
+}
+
+.btn:hover,
+.btn.outline:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2)
+}
+
+.whatsapp-btn {
+  background: #25D366;
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px
+}
+
+.whatsapp-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+  background: #22c55e
+}
+
+/* Sections */
+section {
+  padding: 60px 0;
+  margin: 45px;
+}
+
+section h1 {
+  margin-bottom: 18px
+}
+
+section p {
+  margin-bottom: 1rem;
+}
+
+.about-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-top: 20px
+}
+
+.about-gallery img {
+  width: 100%;
+  border-radius: 10px;
+  display: block
+}
+
+.about-gallery p {
+  text-align: center;
+  margin-top: 8px;
+  font-weight: bold;
+  font-family: 'Poppins', sans-serif;
+  font-size: 18px;
+}
+
+.about h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  font-family: 'Merriweather', serif;
+  margin-bottom: 20px;
+}
+
+.about p {
+  font-size: 1.2rem;
+  
+ font-family: aboot;
+  
+}
+
+.map-container {
+  margin-top: 30px;
+  text-align: center;
+}
+
+.map-container h2 {
+  margin-bottom: 15px;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.map-btn {
+  margin-top: 15px;
+  display: inline-block;
+}
+
+.owners-section {
+  margin-top: 40px;
+  text-align: center;
+}
+
+.owners-section h2 {
+  font-size: 2rem;
+  margin-bottom: 30px;
+  color: var(--primary);
+}
+
+.owners-grid {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.owner-card {
+  text-align: center;
+  max-width: 200px;
+}
+
+.owner-img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--accent);
+  margin-bottom: 15px;
+}
+
+.owner-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 5px;
+  color: var(--primary);
+}
+
+.owner-card p {
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+.facility-box {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px
+}
+
+.facility-box div {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(10, 10, 10, 0.06);
+  font-weight: 600;
+  transition: transform 0.3s ease;
+}
+
+.facility-box div:hover {
+  transform: translateY(-5px);
+}
+
+.facility-icon {
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+.fees-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center
+}
+
+.fee-card {
+  background: #fff;
+  padding: 24px;
+  width: 280px;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(10, 10, 10, 0.08);
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.fee-card:hover {
+  transform: translateY(-5px);
+}
+
+.fee-card h1 {
+  margin: 10px 0;
+  color: var(--primary)
+}
+
+.premium {
+  border: 2px solid var(--accent)
+}
+
+.contact {
+  display: flex;
+  flex-direction: column;
+  align-items: center
+}
+
+.contact button {
+  margin-top: 12px;
+  padding: 12px 22px;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 8px
+}
+
+.btn-icon {
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+footer {
+  background: var(--primary);
+  color: #fff;
+  padding: 40px 0 20px;
+  margin-top: 20px;
+  text-align: left
+}
+
+.footer-inner {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  margin-bottom: 20px
+}
+
+.footer-section h3 {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  font-weight: 600
+}
+
+.footer-section p {
+  margin-bottom: 8px;
+  opacity: 0.9
+}
+
+.footer-section a {
+  color: #fff;
+  text-decoration: none;
+  margin-bottom: 6px;
+  display: block;
+  opacity: 0.8;
+  transition: opacity 0.3s
+}
+
+.footer-section a:hover {
+  opacity: 1
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 20px;
+  text-align: center
+}
+
+/* Responsive */
+@media (max-width:768px) {
+  .hero h1 {
+    font-size: 28px
+  }
+
+  .hero-inner {
+    padding: 36px 0
+  }
+
+  .main-nav a {
+    margin-left: 12px;
+    font-size: 14px
+  }
+
+  .brand h2 {
+    font-size: 18px
+  }
+}
+
+@media (max-width:480px) {
+  .main-nav {
+    display: none;
+    position: absolute;
+    top: 92px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.98);
+    padding: 12px;
+    border-radius: 8px;
+    box-shadow: 0 8px 28px rgba(10, 10, 10, 0.12);
+    width: 220px
+  }
+
+  .main-nav.active {
+    display: block
+  }
+
+  .main-nav a {
+    display: block;
+    color: #0f3d3e;
+    margin: 8px 0
+  }
+
+  .nav-toggle {
+    display: block
+  }
+
+  .hero {
+    min-height: 360px
+  }
+}
